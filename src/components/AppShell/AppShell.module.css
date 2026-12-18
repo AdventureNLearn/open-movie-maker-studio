@@ -1,0 +1,38 @@
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'sidebar topbar'
+    'sidebar main';
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 20;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.main {
+  grid-area: main;
+  padding: 1rem 1.25rem 2rem;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'topbar'
+      'main';
+  }
+
+  .sidebarOpen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

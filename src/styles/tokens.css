@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --bg-root: #0f1115;
+  --bg-panel: #161a22;
+  --bg-elevated: #1c2230;
+  --text-primary: #e8ecf3;
+  --text-muted: #9aa6b8;
+  --accent: #3dd6c6;
+  --accent-muted: #2a9e92;
+  --border: #2a3344;
+  --danger: #f07178;
+  --warning: #e6c07b;
+  --focus-ring: 0 0 0 2px #0f1115, 0 0 0 4px var(--accent);
+  --radius: 8px;
+  --sidebar-width: 240px;
+  --font-sans: system-ui, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

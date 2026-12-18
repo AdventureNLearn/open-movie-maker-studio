@@ -1,0 +1,21 @@
+.root {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  background: var(--bg-panel);
+  max-width: 42rem;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.description {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.action {
+  margin-top: 1rem;
+}

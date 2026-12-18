@@ -1,0 +1,25 @@
+Open Movie Maker Studio
+Copyright 2026 AdventureNLearn
+https://github.com/AdventureNLearn/open-movie-maker-studio
+
+Licensing
+---------
+This repository uses two licenses:
+
+- Code: files under `src/` and project build config are licensed under the Apache
+  License, Version 2.0. See the LICENSE file.
+
+- Documentation: README.md, docs/, and SECURITY.md are licensed under the
+  Creative Commons Attribution 4.0 International License (CC BY 4.0). See
+  LICENSE-DOCS.md and https://creativecommons.org/licenses/by/4.0/
+
+Relationship
+------------
+Open Movie Maker Studio is a separate application. The Open Movie Machine engine
+and templates live in https://github.com/AdventureNLearn/open-movie-machine.
+Private animated production work and original series assets are not shipped here.
+
+User media
+----------
+Media you create or import while using the Studio application is not covered by
+these licenses. Use only material you have the right to use.
