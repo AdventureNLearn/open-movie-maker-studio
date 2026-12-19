@@ -11,7 +11,7 @@ export function SettingsPage() {
       <Panel title="Application">
         <ul className={styles.list}>
           <li>
-            Version <strong>0.1.0</strong> (Milestone 1–2 frontend)
+            Version <strong>0.1.0</strong> (frontend + cut-manifest adapter; companion not connected)
           </li>
           <li>Theme: dark workspace (system tokens)</li>
           <li>
@@ -37,6 +37,9 @@ export function SettingsPage() {
           <a href="https://github.com/AdventureNLearn/open-movie-machine" rel="noopener noreferrer">
             AdventureNLearn/open-movie-machine
           </a>
+        </p>
+        <p>
+          Cut manifest + adapter: <code>docs/CUT-MANIFEST.md</code>
         </p>
       </Panel>
     </div>

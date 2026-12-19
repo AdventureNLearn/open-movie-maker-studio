@@ -6,7 +6,11 @@ import {
   type ReactNode,
 } from 'react'
 import { createAsset, type Asset, type AssetCategory } from '../domain/asset'
+import { createCutManifestRecord } from '../domain/cut-manifest-record'
+import type { CutIssue, CutManifest, CutManifestRecord } from '../domain/cut-manifest'
 import { createProject, type Project } from '../domain/project'
+import { SAMPLE_CUTS_CSV, SAMPLE_CUTS_FILENAME } from '../services/cuts/sampleCuts'
+import { parseAndValidateCutsCsv } from '../services/cuts/validateCutManifest'
 import {
   clampFps,
   defaultRenderSettings,
@@ -30,25 +34,54 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   const [shots, setShots] = useState<Shot[]>([])
   const [assets, setAssets] = useState<Asset[]>([])
   const [renderSettings, setRenderSettings] = useState<RenderSettings | null>(null)
+  const [cutManifestRecord, setCutManifestRecord] = useState<CutManifestRecord | null>(null)
+  const [cutManifest, setCutManifest] = useState<CutManifest | null>(null)
+  const [cutManifestIssues, setCutManifestIssues] = useState<CutIssue[]>([])
+  const [cutManifestError, setCutManifestError] = useState<string | null>(null)
+
+  const applyCutManifestRecord = useCallback((record: CutManifestRecord | null) => {
+    if (!record) {
+      setCutManifestRecord(null)
+      setCutManifest(null)
+      setCutManifestIssues([])
+      setCutManifestError(null)
+      return
+    }
+    const result = parseAndValidateCutsCsv(record.sourceText, {
+      fileName: record.fileName,
+      isSample: record.isSample,
+    })
+    setCutManifestRecord(record)
+    setCutManifest(result.manifest)
+    setCutManifestIssues(result.issues)
+    setCutManifestError(
+      result.manifest
+        ? null
+        : result.issues.find((issue) => issue.severity === 'error')?.message ?? 'CUTS.csv could not be validated.',
+    )
+  }, [])
 
   const loadProjectBundle = useCallback(async (projectId: string) => {
-    const [p, s, sh, a, rs] = await Promise.all([
+    const [p, s, sh, a, rs, cuts] = await Promise.all([
       studioRepository.getProject(projectId),
       studioRepository.listScenes(projectId),
       studioRepository.listShots(projectId),
       studioRepository.listAssets(projectId),
       studioRepository.getRenderSettings(projectId),
+      studioRepository.getCutManifest(projectId),
     ])
     if (!p) {
       setActiveProjectId(null)
       localStorage.removeItem(LAST_PROJECT_KEY)
+      applyCutManifestRecord(null)
       return
     }
     setScenes(s)
     setShots(sh)
     setAssets(a)
     setRenderSettings(rs)
-  }, [])
+    applyCutManifestRecord(cuts ?? null)
+  }, [applyCutManifestRecord])
 
   const refresh = useCallback(async () => {
     setError(null)
@@ -110,7 +143,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     await studioRepository.saveProject(project)
     await studioRepository.saveRenderSettings({
       ...defaultRenderSettings(project.id),
-      audioDurationSeconds: 12,
+      audioDurationSeconds: 15,
     })
     const scene = createScene(project.id, 0, 'SC01', 'Opening beat')
     await studioRepository.saveScene(scene)
@@ -121,11 +154,21 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     shotB.durationSeconds = 8
     shotB.description = 'Dialogue block (demo metadata only)'
     shotB.lipSync = true
+    const shotC = createShot(project.id, scene.id, 2, 'SH03')
+    shotC.durationSeconds = 3
+    shotC.description = 'Hold (demo metadata only)'
     await studioRepository.saveShot(shotA)
     await studioRepository.saveShot(shotB)
+    await studioRepository.saveShot(shotC)
     const asset = createAsset(project.id, 'Placeholder rig', 'characters')
     asset.licenseNotes = 'Original generic sample'
     await studioRepository.saveAsset(asset)
+    await studioRepository.saveCutManifest(
+      createCutManifestRecord(project.id, SAMPLE_CUTS_CSV, {
+        fileName: SAMPLE_CUTS_FILENAME,
+        isSample: true,
+      }),
+    )
     await openProject(project.id)
     return project
   }, [openProject])
@@ -157,11 +200,12 @@ export function StudioProvider({ children }: { children: ReactNode }) {
         setShots([])
         setAssets([])
         setRenderSettings(null)
+        applyCutManifestRecord(null)
         localStorage.removeItem(LAST_PROJECT_KEY)
       }
       await refresh()
     },
-    [activeProjectId, refresh],
+    [activeProjectId, applyCutManifestRecord, refresh],
   )
 
   const restoreProject = useCallback(
@@ -308,6 +352,32 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     [activeProjectId, renderSettings],
   )
 
+  const loadCutManifestText = useCallback(
+    async (text: string, options?: { fileName?: string; isSample?: boolean }) => {
+      if (!activeProjectId) return
+      const result = parseAndValidateCutsCsv(text, options)
+      if (!result.manifest && result.issues.every((issue) => issue.code === 'csv_parse')) {
+        setCutManifestError(result.issues[0]?.message ?? 'CUTS.csv could not be parsed.')
+        setCutManifestIssues(result.issues)
+        return
+      }
+      const record = createCutManifestRecord(activeProjectId, text, options)
+      await studioRepository.saveCutManifest(record)
+      applyCutManifestRecord(record)
+    },
+    [activeProjectId, applyCutManifestRecord],
+  )
+
+  const loadSampleCutManifest = useCallback(async () => {
+    await loadCutManifestText(SAMPLE_CUTS_CSV, { fileName: SAMPLE_CUTS_FILENAME, isSample: true })
+  }, [loadCutManifestText])
+
+  const clearCutManifest = useCallback(async () => {
+    if (!activeProjectId) return
+    await studioRepository.deleteCutManifest(activeProjectId)
+    applyCutManifestRecord(null)
+  }, [activeProjectId, applyCutManifestRecord])
+
   const activeProject = useMemo(
     () => projects.find((p) => p.id === activeProjectId) ?? null,
     [projects, activeProjectId],
@@ -324,7 +394,14 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     shots,
     assets,
     renderSettings,
+    cutManifestRecord,
+    cutManifest,
+    cutManifestIssues,
+    cutManifestError,
     refresh,
+    loadCutManifestText,
+    loadSampleCutManifest,
+    clearCutManifest,
     createNewProject,
     createDemoProject,
     openProject,

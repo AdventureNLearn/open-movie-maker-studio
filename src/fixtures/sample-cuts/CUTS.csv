@@ -1,0 +1,7 @@
+# SAMPLE DATA — generic demo cuts for Open Movie Maker Studio.
+# Neutral placeholders only. Not production footage. No private show material.
+# Anyone cloning this public repository can load this file to exercise the cut loader.
+cut_id,frame_budget,fps,duration_seconds,audio,plate_path,plate_status
+CUT-01,96,24,4.000,silent,clips/CUT-01.mp4,ready
+CUT-02,192,24,8.000,audio,clips/CUT-02.mp4,missing
+CUT-03,72,24,3.000,silent,clips/CUT-03.mp4,ready

@@ -3,6 +3,7 @@ import { useStudio } from '../../app/useStudio'
 import { Panel } from '../../components/Panel/Panel'
 import { PreviewMonitor } from '../preview/PreviewMonitor'
 import { RequireProject } from '../shared/RequireProject'
+import { CutManifestPanel } from './CutManifestPanel'
 import styles from './TimelinePage.module.css'
 
 const PX_PER_SECOND = 48
@@ -65,6 +66,7 @@ function TimelineWorkspace() {
   return (
     <div className={styles.stack}>
       <PreviewMonitor />
+      <CutManifestPanel />
       <Panel title="Timeline scaffold">
         <p className={styles.muted}>
           {activeProject?.isSample

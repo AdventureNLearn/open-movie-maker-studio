@@ -4,6 +4,10 @@
   margin: 0;
 }
 
+.fileInput {
+  max-width: 100%;
+}
+
 .btn {
   margin-top: 0.5rem;
   background: var(--bg-elevated);

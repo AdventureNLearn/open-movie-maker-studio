@@ -24,7 +24,7 @@ test('archive then restore a project', async ({ page }) => {
   await page.goto('/')
   await createProject(page, 'E2E Archive Me')
 
-  await page.getByRole('button', { name: 'Archive' }).click()
+  await page.getByRole('button', { name: 'Archive', exact: true }).click()
   await expect(page.getByRole('region', { name: 'Projects', exact: true }).getByText('E2E Archive Me')).toHaveCount(0)
 
   await page.getByRole('button', { name: /Show archived/ }).click()
