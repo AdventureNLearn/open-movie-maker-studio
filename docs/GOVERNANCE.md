@@ -23,7 +23,7 @@ Baseline specification: [docs/studio-handoff/](studio-handoff/) (from Open Movie
 |-----------|-------------------|------------------|
 | M1 Shell | Navigation, projects CRUD, IndexedDB persistence, honest empty states | Vitest + Playwright smoke |
 | M2 Workspace | Scenes/shots/assets, timeline scaffold, preview, 24–200 FPS editor, render disabled | Domain unit tests + Playwright |
-| M3+ | Companion integration per ENGINE-INTEGRATION.md | Not started in v0.1.0 |
+| M3+ | Companion integration per ENGINE-INTEGRATION.md | Frontend CUTS.csv adapter + command generation only; companion not connected |
 
 ## License split
 

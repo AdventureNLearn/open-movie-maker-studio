@@ -49,6 +49,7 @@ export function PreviewMonitor() {
       </p>
       <input
         ref={inputRef}
+        className={styles.fileInput}
         type="file"
         accept="image/*,video/*"
         onChange={(e) => onPick(e.target.files?.[0])}

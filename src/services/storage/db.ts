@@ -1,7 +1,7 @@
 const DB_NAME = 'open-movie-maker-studio'
-const DB_VERSION = 1
+const DB_VERSION = 2
 
-export type StoreName = 'projects' | 'scenes' | 'shots' | 'assets' | 'renderSettings'
+export type StoreName = 'projects' | 'scenes' | 'shots' | 'assets' | 'renderSettings' | 'cutManifests'
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -28,6 +28,9 @@ function openDatabase(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains('renderSettings')) {
         db.createObjectStore('renderSettings', { keyPath: 'projectId' })
+      }
+      if (!db.objectStoreNames.contains('cutManifests')) {
+        db.createObjectStore('cutManifests', { keyPath: 'projectId' })
       }
     }
   })

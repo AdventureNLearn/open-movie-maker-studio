@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { ResolutionPreset } from '../../domain/render-settings'
 import { useStudio } from '../../app/useStudio'
 import { EmptyState } from '../../components/EmptyState/EmptyState'
@@ -6,6 +6,7 @@ import { Panel } from '../../components/Panel/Panel'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { getCompanionLabel, getCompanionState } from '../../services/engine/companionStatus'
 import { RequireProject } from '../shared/RequireProject'
+import { EngineCommandsPanel } from './EngineCommandsPanel'
 import { FpsControl } from './FpsControl'
 import styles from './RenderStudioPage.module.css'
 
@@ -20,10 +21,16 @@ export function RenderStudioPage() {
 function RenderEditor() {
   const { shots, renderSettings, updateRenderSettings } = useStudio()
   const companion = getCompanionState()
+  const [settingsSaved, setSettingsSaved] = useState(false)
   const durationSeconds = useMemo(
     () => shots.reduce((sum, shot) => sum + (shot.durationSeconds ?? 0), 0),
     [shots],
   )
+
+  const saveSettings = async (patch: Parameters<typeof updateRenderSettings>[0]) => {
+    await updateRenderSettings(patch)
+    setSettingsSaved(true)
+  }
 
   if (!renderSettings) {
     return <EmptyState title="Loading settings" description="Render settings are not available yet." />
@@ -36,15 +43,13 @@ function RenderEditor() {
           fps={renderSettings.outputFps}
           durationSeconds={durationSeconds}
           audioDurationSeconds={renderSettings.audioDurationSeconds}
-          onChange={(fps) => void updateRenderSettings({ outputFps: fps })}
+          onChange={(fps) => void saveSettings({ outputFps: fps })}
         />
         <label className={styles.field}>
           Resolution (configuration only)
           <select
             value={renderSettings.resolution}
-            onChange={(e) =>
-              void updateRenderSettings({ resolution: e.target.value as ResolutionPreset })
-            }
+            onChange={(e) => void saveSettings({ resolution: e.target.value as ResolutionPreset })}
           >
             <option value="1280x720">1280×720</option>
             <option value="1920x1080">1920×1080</option>
@@ -59,14 +64,20 @@ function RenderEditor() {
             step={0.001}
             value={renderSettings.audioDurationSeconds ?? ''}
             onChange={(e) =>
-              void updateRenderSettings({
+              void saveSettings({
                 audioDurationSeconds: e.target.value === '' ? undefined : Number(e.target.value),
               })
             }
           />
         </label>
-        <p className={styles.savedNote}>Render settings saved locally when you adjust controls.</p>
+        <p className={styles.savedNote} aria-live="polite">
+          {settingsSaved
+            ? 'Render settings saved'
+            : 'Render settings are stored locally when you adjust controls.'}
+        </p>
       </Panel>
+
+      <EngineCommandsPanel />
 
       <Panel title="Render action">
         <p>

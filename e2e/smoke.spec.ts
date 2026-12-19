@@ -23,7 +23,7 @@ test('create project, set FPS, reload preserves metadata', async ({ page }) => {
 
   await navTo(page, 'Render Studio')
   await page.getByRole('button', { name: '200', exact: true }).click()
-  await expect(page.getByText(/Frame count estimate/)).toBeVisible()
+  await expect(page.getByText('Render settings saved', { exact: true })).toBeVisible()
 
   await page.reload()
   await navTo(page, 'Render Studio')

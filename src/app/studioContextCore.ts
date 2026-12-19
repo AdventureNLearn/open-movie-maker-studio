@@ -1,5 +1,6 @@
 import { createContext } from 'react'
 import type { Asset, AssetCategory } from '../domain/asset'
+import type { CutIssue, CutManifest, CutManifestRecord } from '../domain/cut-manifest'
 import type { Project } from '../domain/project'
 import type { RenderSettings } from '../domain/render-settings'
 import type { Scene } from '../domain/scene'
@@ -16,7 +17,14 @@ export type StudioContextValue = {
   shots: Shot[]
   assets: Asset[]
   renderSettings: RenderSettings | null
+  cutManifestRecord: CutManifestRecord | null
+  cutManifest: CutManifest | null
+  cutManifestIssues: CutIssue[]
+  cutManifestError: string | null
   refresh: () => Promise<void>
+  loadCutManifestText: (text: string, options?: { fileName?: string; isSample?: boolean }) => Promise<void>
+  loadSampleCutManifest: () => Promise<void>
+  clearCutManifest: () => Promise<void>
   createNewProject: (name: string) => Promise<Project>
   createDemoProject: () => Promise<Project>
   openProject: (id: string) => Promise<void>

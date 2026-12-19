@@ -1,4 +1,5 @@
 import type { Asset } from '../../domain/asset'
+import type { CutManifestRecord } from '../../domain/cut-manifest'
 import type { Project } from '../../domain/project'
 import { defaultRenderSettings, type RenderSettings } from '../../domain/render-settings'
 import type { Scene } from '../../domain/scene'
@@ -84,6 +85,18 @@ export class StudioRepository {
     await putRecord('renderSettings', settings)
   }
 
+  async getCutManifest(projectId: string): Promise<CutManifestRecord | undefined> {
+    return getRecord<CutManifestRecord>('cutManifests', projectId)
+  }
+
+  async saveCutManifest(record: CutManifestRecord): Promise<void> {
+    await putRecord('cutManifests', record)
+  }
+
+  async deleteCutManifest(projectId: string): Promise<void> {
+    await deleteRecord('cutManifests', projectId)
+  }
+
   async deleteProjectData(projectId: string): Promise<void> {
     const scenes = await this.listScenes(projectId)
     const shots = await this.listShots(projectId)
@@ -93,6 +106,7 @@ export class StudioRepository {
       ...shots.map((s) => deleteRecord('shots', s.id)),
       ...assets.map((a) => deleteRecord('assets', a.id)),
       deleteRecord('renderSettings', projectId),
+      deleteRecord('cutManifests', projectId),
       deleteRecord('projects', projectId),
     ])
   }
