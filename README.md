@@ -21,7 +21,7 @@ A labeled demo file is at [`src/fixtures/sample-cuts/CUTS.csv`](src/fixtures/sam
 
 ## Requirements
 
-- Node.js 20+ (LTS recommended)
+- Node.js 22+ (LTS recommended)
 - npm 10+
 
 ## Commands

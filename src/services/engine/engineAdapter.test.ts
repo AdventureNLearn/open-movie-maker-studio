@@ -52,7 +52,7 @@ describe('engine adapter', () => {
     const blob = `${plan.check.display}\n${plan.assemble.display}\n${plan.shotListMarkdown}`
     expect(blob).not.toMatch(/[A-Za-z]:\\/)
     expect(blob).not.toMatch(/C:\\/)
-    expect(blob.toLowerCase()).not.toContain('frog crew')
+    expect(blob.toLowerCase()).not.toContain('private-show-name')
     expect(blob).not.toContain(ENGINE_BUILD_SCRIPT.replace('scripts/', 'C:\\'))
     expect(plan.check.argv.join(' ')).toContain('{engineRoot}')
     expect(plan.check.argv.join(' ')).toContain('{projectRoot}')
