@@ -1,6 +1,7 @@
 {
   "name": "open-movie-maker-studio",
   "private": false,
+  "license": "SEE LICENSE IN LICENSE-MITNC",
   "version": "0.1.0",
   "type": "module",
   "description": "Local-first browser studio for organizing animated productions (frontend-only; no renderer connected).",
