@@ -42,6 +42,12 @@ No account or cloud upload is required. Project metadata stays in **IndexedDB** 
 
 ## License
 
+Current license: [MITNC-1.0](LICENSE-MITNC) (LicenseRef-MITNC-1.0).
+
+MITNC-1.0 applies only to eligible original application code and documentation to the extent AdventureNLearn holds relicensing rights. Existing Apache-2.0 and CC BY 4.0 grants, patent grants, attribution and redistribution obligations remain unaffected. Third-party dependencies, contributor material and imported specifications retain their existing licenses and notices. User-created media, project files and private production material are excluded.
+
+Historical and retained licenses:
+
 - Application code: Apache-2.0 (`LICENSE`)
 - Documentation (including `docs/`): CC BY 4.0 (`LICENSE-DOCS.md`)
 
