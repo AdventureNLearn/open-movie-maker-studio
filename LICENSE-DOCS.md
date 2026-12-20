@@ -1,6 +1,12 @@
 # License for documentation
 
-The documentation in this repository is licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**:
+Current license for eligible original documentation: [MITNC-1.0](LICENSE-MITNC).
+
+MITNC-1.0 applies only to eligible original application code and documentation to the extent AdventureNLearn holds relicensing rights. Existing Apache-2.0 and CC BY 4.0 grants, patent grants, attribution and redistribution obligations remain unaffected. Third-party dependencies, contributor material and imported specifications retain their existing licenses and notices. User-created media, project files and private production material are excluded.
+
+## Historical and retained CC BY 4.0 notice
+
+The documentation in this repository retains previously granted rights under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
 ## Covered files
@@ -9,7 +15,7 @@ https://creativecommons.org/licenses/by/4.0/
 - `SECURITY.md`
 - `docs/*` (all files under `docs/`, including `docs/studio-handoff/`)
 
-Application code under `src/`, end-to-end tests under `e2e/`, and project build configuration are licensed separately under the Apache License, Version 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Application code under `src/`, end-to-end tests under `e2e/`, and project build configuration retain previously granted rights under the Apache License, Version 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 ## What CC BY 4.0 lets you do
 
