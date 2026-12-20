@@ -4,12 +4,15 @@ https://github.com/AdventureNLearn/open-movie-maker-studio
 
 Licensing
 ---------
-This repository uses two licenses:
+Current license: MITNC-1.0 (see LICENSE-MITNC).
+MITNC-1.0 applies only to eligible original application code and documentation to the extent AdventureNLearn holds relicensing rights. Existing Apache-2.0 and CC BY 4.0 grants, patent grants, attribution and redistribution obligations remain unaffected. Third-party dependencies, contributor material and imported specifications retain their existing licenses and notices. User-created media, project files and private production material are excluded.
 
-- Code: files under `src/` and project build config are licensed under the Apache
+Historical and retained licensing notices:
+
+- Code: files under `src/` and project build config retain previously granted rights under the Apache
   License, Version 2.0. See the LICENSE file.
 
-- Documentation: README.md, docs/, and SECURITY.md are licensed under the
+- Documentation: README.md, docs/, and SECURITY.md retain previously granted rights under the
   Creative Commons Attribution 4.0 International License (CC BY 4.0). See
   LICENSE-DOCS.md and https://creativecommons.org/licenses/by/4.0/
 
